@@ -1,0 +1,53 @@
+# FreeRADIUS default virtual server for mtaaWIFI
+server default {
+  listen {
+    type      = auth
+    ipaddr    = *
+    port      = 1812
+    limit { max_connections = 16 }
+  }
+
+  listen {
+    type      = acct
+    ipaddr    = *
+    port      = 1813
+    limit { max_connections = 16 }
+  }
+
+  authorize {
+    filter_username
+    preprocess
+    sql               # Check radcheck and radusergroup
+    expiration
+    logintime
+    pap
+  }
+
+  authenticate {
+    Auth-Type PAP  { pap }
+    Auth-Type CHAP { chap }
+    Auth-Type Accept { ok }
+  }
+
+  preacct {
+    preprocess
+    acct_unique
+    suffix
+    files
+  }
+
+  accounting {
+    detail
+    sql               # Write to radacct
+    exec
+    attr_filter.accounting_response
+  }
+
+  session { sql }
+
+  post-auth {
+    sql               # Write to radpostauth
+    exec
+    Post-Auth-Type REJECT { sql }
+  }
+}

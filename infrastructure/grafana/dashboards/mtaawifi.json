@@ -1,0 +1,47 @@
+{
+  "title": "mtaaWIFI Platform Dashboard",
+  "uid": "mtaawifi-main",
+  "version": 1,
+  "schemaVersion": 38,
+  "refresh": "30s",
+  "time": { "from": "now-6h", "to": "now" },
+  "panels": [
+    {
+      "id": 1, "type": "stat", "title": "Active Sessions",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "targets": [{ "expr": "mtaawifi_sessions_active", "legendFormat": "Active" }],
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "steps": [{ "color": "green", "value": null }] } } }
+    },
+    {
+      "id": 2, "type": "stat", "title": "Online Routers",
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "targets": [{ "expr": "mtaawifi_routers_online", "legendFormat": "Online" }],
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "steps": [{ "color": "green", "value": null }] } } }
+    },
+    {
+      "id": 3, "type": "stat", "title": "Active Providers",
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+      "targets": [{ "expr": "mtaawifi_providers_active", "legendFormat": "Active" }],
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "steps": [{ "color": "blue", "value": null }] } } }
+    },
+    {
+      "id": 4, "type": "stat", "title": "Platform Revenue (KES)",
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 0 },
+      "targets": [{ "expr": "mtaawifi_revenue_platform_total", "legendFormat": "Revenue" }],
+      "fieldConfig": { "defaults": { "unit": "currencyKES", "color": { "mode": "thresholds" }, "thresholds": { "steps": [{ "color": "green", "value": null }] } } }
+    },
+    {
+      "id": 5, "type": "timeseries", "title": "Sessions Over Time",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 4 },
+      "targets": [{ "expr": "mtaawifi_sessions_active", "legendFormat": "Active Sessions" }]
+    },
+    {
+      "id": 6, "type": "timeseries", "title": "Revenue Over Time (KES)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 4 },
+      "targets": [
+        { "expr": "rate(mtaawifi_revenue_gmv_total[5m]) * 300", "legendFormat": "GMV/5min" },
+        { "expr": "rate(mtaawifi_revenue_platform_total[5m]) * 300", "legendFormat": "Platform/5min" }
+      ]
+    }
+  ]
+}
